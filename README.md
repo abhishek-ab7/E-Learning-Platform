@@ -98,3 +98,4 @@ Detailed technical documentation can be found in the `docs/` folder:
 
 ---
 *Built with ❤️ for the next generation of online education.*
+# E-Learning-Platform
