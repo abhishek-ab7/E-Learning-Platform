@@ -1,0 +1,215 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  STUDENT
+  INSTRUCTOR
+  ADMIN
+}
+
+model User {
+  id            String   @id @default(uuid())
+  email         String   @unique
+  password_hash String
+  name          String
+  role          Role     @default(STUDENT)
+  phone         String?
+  bio           String?
+  expertise     String?
+  avatar        String?
+  is_verified   Boolean  @default(false)
+  is_active     Boolean  @default(true)
+  created_at     DateTime @default(now())
+  updated_at     DateTime @default(now()) @updatedAt
+
+  refreshTokens   RefreshToken[]
+  otps            OTP[]
+  courses_taught  Course[]         @relation("InstructorCourses")
+  enrolments      Enrolment[]      @relation("StudentEnrolments")
+  reviews         Review[]         @relation("StudentReviews")
+  lesson_progress LessonProgress[] @relation("StudentProgress")
+}
+
+model OTP {
+  id        String   @id @default(uuid())
+  code      String
+  userId    String
+  isUsed    Boolean  @default(false)
+  expiresAt DateTime
+  created_at DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    String
+  expiresAt DateTime
+  created_at DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+// ─── Category ─────────────────────────────────────────────────────────────────
+
+model Category {
+  id      String   @id @default(cuid())
+  name    String   @unique
+  slug    String   @unique
+  icon    String?
+  courses Course[]
+
+  @@map("categories")
+}
+
+// ─── Tag ─────────────────────────────────────────────────────────────────────
+
+model Tag {
+  id      String       @id @default(cuid())
+  name    String       @unique
+  courses CourseTag[]
+
+  @@map("tags")
+}
+
+// ─── Course ───────────────────────────────────────────────────────────────────
+
+model Course {
+  id               String    @id @default(cuid())
+  title            String
+  description      String
+  cover_image      String?
+  price            Decimal   @default(0) @db.Decimal(10, 2)
+  is_free          Boolean   @default(false)
+  is_published     Boolean   @default(false)
+  rating           Decimal   @default(0) @db.Decimal(3, 2)
+  enrolment_count  Int       @default(0)
+  duration_minutes Int       @default(0)  // total, auto-calculated from lessons
+  level            CourseLevel @default(beginner)
+  language         String    @default("English")
+  created_at       DateTime  @default(now())
+  updated_at       DateTime  @updatedAt
+
+  // Relations
+  category_id  String
+  category     Category     @relation(fields: [category_id], references: [id])
+
+  instructor_id String
+  instructor    User         @relation("InstructorCourses", fields: [instructor_id], references: [id])
+
+  modules      Module[]
+  reviews      Review[]
+  enrolments   Enrolment[]
+  tags         CourseTag[]
+
+  @@map("courses")
+}
+
+enum CourseLevel {
+  beginner
+  intermediate
+  advanced
+}
+
+// ─── CourseTag (join table) ────────────────────────────────────────────────────
+
+model CourseTag {
+  course_id String
+  tag_id    String
+  course    Course @relation(fields: [course_id], references: [id], onDelete: Cascade)
+  tag       Tag    @relation(fields: [tag_id], references: [id], onDelete: Cascade)
+
+  @@id([course_id, tag_id])
+  @@map("course_tags")
+}
+
+// ─── Module ───────────────────────────────────────────────────────────────────
+
+model Module {
+  id            String   @id @default(cuid())
+  course_id     String
+  title         String
+  display_order Int
+  created_at    DateTime @default(now())
+
+  course  Course   @relation(fields: [course_id], references: [id], onDelete: Cascade)
+  lessons Lesson[]
+
+  @@map("modules")
+}
+
+// ─── Lesson ───────────────────────────────────────────────────────────────────
+
+model Lesson {
+  id               String   @id @default(cuid())
+  module_id        String
+  title            String
+  video_url        String?
+  duration_minutes Int      @default(0)
+  display_order    Int
+  is_free_preview  Boolean  @default(false)
+  description      String?
+  created_at       DateTime @default(now())
+
+  module    Module     @relation(fields: [module_id], references: [id], onDelete: Cascade)
+  progress  LessonProgress[]
+
+  @@map("lessons")
+}
+
+// ─── LessonProgress ───────────────────────────────────────────────────────────
+
+model LessonProgress {
+  id           String   @id @default(cuid())
+  student_id   String
+  lesson_id    String
+  is_completed Boolean  @default(false)
+  completed_at DateTime?
+  created_at   DateTime @default(now())
+
+  student User   @relation("StudentProgress", fields: [student_id], references: [id], onDelete: Cascade)
+  lesson  Lesson @relation(fields: [lesson_id], references: [id], onDelete: Cascade)
+
+  @@unique([student_id, lesson_id])
+  @@map("lesson_progress")
+}
+
+// ─── Enrolment ────────────────────────────────────────────────────────────────
+
+model Enrolment {
+  id           String   @id @default(cuid())
+  student_id   String
+  course_id    String
+  amount_paid  Decimal  @default(0) @db.Decimal(10, 2)
+  enrolled_at  DateTime @default(now())
+
+  student User   @relation("StudentEnrolments", fields: [student_id], references: [id], onDelete: Cascade)
+  course  Course @relation(fields: [course_id], references: [id], onDelete: Cascade)
+
+  @@unique([student_id, course_id])
+  @@map("enrolments")
+}
+
+// ─── Review ───────────────────────────────────────────────────────────────────
+
+model Review {
+  id           String   @id @default(cuid())
+  course_id    String
+  student_id   String
+  rating       Int      // 1–5, validated at API layer
+  review_text  String?
+  created_at   DateTime @default(now())
+
+  course  Course @relation(fields: [course_id], references: [id], onDelete: Cascade)
+  student User   @relation("StudentReviews", fields: [student_id], references: [id], onDelete: Cascade)
+
+  @@unique([course_id, student_id])  // One review per student per course
+  @@map("reviews")
+}

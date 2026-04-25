@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Course Detail - SkillNest</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;family=Sora:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#171f33",
+                        "surface-container-highest": "#2d3449",
+                        "on-tertiary": "#4f2500",
+                        "surface-container-lowest": "#060e20",
+                        "inverse-on-surface": "#283044",
+                        "background": "#0b1326",
+                        "on-primary-fixed": "#25005a",
+                        "secondary": "#d3bbff",
+                        "secondary-fixed-dim": "#d3bbff",
+                        "on-secondary": "#3f008d",
+                        "primary-fixed": "#eaddff",
+                        "secondary-fixed": "#ebddff",
+                        "on-tertiary-container": "#ffe0cd",
+                        "tertiary": "#ffb784",
+                        "primary-fixed-dim": "#d2bbff",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "surface": "#0b1326",
+                        "on-tertiary-fixed": "#301400",
+                        "outline": "#958da1",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "on-primary-container": "#ede0ff",
+                        "on-secondary-fixed-variant": "#5b00c5",
+                        "inverse-primary": "#732ee4",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "on-background": "#dae2fd",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed": "#250059",
+                        "surface-container-low": "#131b2e",
+                        "outline-variant": "#4a4455",
+                        "primary-container": "#7c3aed",
+                        "primary": "#d2bbff",
+                        "surface-dim": "#0b1326",
+                        "surface-tint": "#d2bbff",
+                        "surface-container-high": "#222a3d",
+                        "on-surface": "#dae2fd",
+                        "on-primary": "#3f008e",
+                        "error-container": "#93000a",
+                        "on-secondary-container": "#c7aaff",
+                        "on-surface-variant": "#ccc3d8",
+                        "error": "#ffb4ab",
+                        "tertiary-container": "#a15100",
+                        "surface-variant": "#2d3449",
+                        "on-error": "#690005",
+                        "tertiary-fixed": "#ffdcc6",
+                        "surface-bright": "#31394d",
+                        "inverse-surface": "#dae2fd",
+                        "secondary-container": "#5d03ca"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline": ["Sora", "sans-serif"],
+                        "display": ["Sora", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#0b1326]/80 backdrop-blur-2xl shadow-[0_8px_32px_0_rgba(124,58,237,0.08)]">
+<div class="flex justify-between items-center h-20 px-8 max-w-[1920px] mx-auto bg-surface-container-low/50">
+<!-- Left: Brand & Search -->
+<div class="flex items-center gap-12">
+<a class="text-2xl font-['Sora'] font-black tracking-tighter bg-gradient-to-br from-[#d2bbff] to-[#7c3aed] bg-clip-text text-transparent" href="#">SkillNest</a>
+<div class="hidden lg:flex items-center bg-surface-container rounded-full px-4 py-2 border-b-2 border-outline-variant focus-within:border-primary transition-colors w-64 shadow-[0_4px_32px_rgba(124,58,237,0.04)]">
+<span class="material-symbols-outlined text-on-surface-variant text-lg">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm font-body text-on-surface placeholder:text-on-surface-variant w-full" placeholder="Search courses..." type="text"/>
+</div>
+</div>
+<!-- Middle: Navigation -->
+<ul class="hidden md:flex items-center gap-8 font-['Sora'] font-bold tracking-tight text-sm">
+<li><a class="text-slate-400 font-medium hover:text-slate-100 transition-colors hover:bg-white/5 transition-all duration-300 active:scale-95 transition-transform px-3 py-2 rounded-lg" href="#">Browse</a></li>
+<li><a class="text-[#d2bbff] border-b-2 border-[#7c3aed] pb-1 hover:bg-white/5 transition-all duration-300 active:scale-95 transition-transform px-3 rounded-t-lg" href="#">Mentors</a></li>
+<li><a class="text-slate-400 font-medium hover:text-slate-100 transition-colors hover:bg-white/5 transition-all duration-300 active:scale-95 transition-transform px-3 py-2 rounded-lg" href="#">Intelligence</a></li>
+<li><a class="text-slate-400 font-medium hover:text-slate-100 transition-colors hover:bg-white/5 transition-all duration-300 active:scale-95 transition-transform px-3 py-2 rounded-lg" href="#">Enterprise</a></li>
+</ul>
+<!-- Right: Actions -->
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-4 text-on-surface-variant">
+<button class="hover:text-primary transition-colors hover:bg-white/5 p-2 rounded-full active:scale-95"><span class="material-symbols-outlined">shopping_cart</span></button>
+<button class="hover:text-primary transition-colors hover:bg-white/5 p-2 rounded-full active:scale-95"><span class="material-symbols-outlined">notifications</span></button>
+</div>
+<button class="hidden lg:block bg-gradient-to-br from-[#d2bbff] to-[#7c3aed] text-[#3f008e] font-label font-bold text-sm px-6 py-2.5 rounded-lg hover:shadow-[0_4px_24px_rgba(124,58,237,0.3)] transition-all active:scale-95">
+                    Start Learning
+                </button>
+<img alt="User profile" class="w-10 h-10 rounded-full object-cover border border-outline-variant/20 hover:border-primary/50 transition-colors" data-alt="Portrait of young professional woman looking forward with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDG4jy0fh5r0RK7kZaE0oGFX9E7mFNg4zJyHBtEfniA68N3g4KUIXbaz-ztiLfBhfVqOGSThS_DUmfUCdNu8av9flGpOANPOrTbfkr_cEEFd5H8pJ9-XWOYklfbPV_tOP-UuVFcWAPhHTrtgjDiASlrghxah624-fOHT6VPqSeM2t4gMROOympu4x0iT344z6Qt5eD5cuFDADhrRuUlWs7xSKCkBIFQ1gwgF7mivqYLV_gEawv4Ms4W3bOmgP6_Ssb624W-pc1EcHs"/>
+</div>
+</div>
+</nav>
+<!-- Main Content -->
+<main class="pt-20 pb-24 lg:pb-32">
+<!-- Hero Section -->
+<section class="bg-surface-container-low pt-16 pb-24 px-8 relative overflow-hidden">
+<!-- Decorative Glow -->
+<div class="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/5 rounded-full blur-[120px] pointer-events-none transform translate-x-1/3 -translate-y-1/3"></div>
+<div class="max-w-7xl mx-auto flex flex-col lg:flex-row gap-12 relative z-10">
+<!-- Hero Content -->
+<div class="flex-1 lg:pr-12">
+<div class="flex items-center gap-3 mb-6">
+<span class="px-3 py-1 bg-surface-container-high text-primary-fixed-dim rounded-full text-xs font-bold tracking-widest uppercase font-label">Development</span>
+<span class="px-3 py-1 bg-surface-container-high text-primary-fixed-dim rounded-full text-xs font-bold tracking-widest uppercase font-label">React</span>
+</div>
+<h1 class="text-4xl lg:text-5xl font-display font-bold tracking-tight text-on-surface mb-6 leading-tight">
+                        Complete React + TypeScript Masterclass
+                    </h1>
+<p class="text-lg text-on-surface-variant font-body mb-8 max-w-2xl leading-relaxed">
+                        Master modern React development by building enterprise-grade applications. Learn advanced patterns, state management, and robust typing strategies directly from industry experts.
+                    </p>
+<div class="flex flex-wrap items-center gap-6 text-sm font-label text-on-surface-variant mb-8">
+<div class="flex items-center gap-2">
+<span class="text-tertiary-fixed-dim font-bold flex items-center">4.8 <span class="material-symbols-outlined text-tertiary-fixed-dim text-base ml-1" style="font-variation-settings: 'FILL' 1;">star</span></span>
+<span class="text-outline">(3,421 reviews)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">schedule</span>
+<span>26h Total Video</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">play_lesson</span>
+<span>15 Modules</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">update</span>
+<span>Updated Jan 2025</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<img alt="Dr. Sarah Chen" class="w-12 h-12 rounded-full object-cover" data-alt="Professional headshot of an Asian woman in tech with glasses and natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp0nI8uFKhK3QCuRbdH3hPZNhDIWQ2aI3MObCNQRyH3Le-5sC7HWdpGQeJvtJ-g_QKE0OijJ2EfNj47RXjpA1FRQQpYtquDsS2OX3aXa-ZPnSBL1HUh7GI-A5K7XHsJF1qGmchTj4gxj1S-EUPQO5e6VllwXd1i2r65G8bFnJ7RSkqNGSFHD39Xvm91wcZw8veDgPPk5J4NPxyiUJqLS2kEIJK1A2Qm3j4SHhYBZXcejiyXQUzzwZE7NTsZ1klokkuU0VYVC6exU8"/>
+<div>
+<p class="text-sm font-bold text-on-surface font-body">Created by Dr. Sarah Chen</p>
+<p class="text-xs text-on-surface-variant font-label">Senior Staff Engineer @ TechCorp</p>
+</div>
+</div>
+</div>
+<!-- Spacer for Sticky Sidebar on Desktop -->
+<div class="hidden lg:block w-[400px] shrink-0"></div>
+</div>
+</section>
+<!-- Main Body -->
+<div class="max-w-7xl mx-auto px-8 mt-16 flex flex-col lg:flex-row gap-16 relative">
+<!-- Left Column: Content -->
+<div class="flex-1 flex flex-col gap-16">
+<!-- What you'll learn (Bento style) -->
+<section>
+<h2 class="text-2xl font-display font-bold text-on-surface mb-8">What you'll learn</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="bg-surface-container-high/50 p-6 rounded-xl border border-outline-variant/15 flex gap-4 items-start">
+<span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+<p class="text-sm font-body text-on-surface-variant leading-relaxed">Build scalable, enterprise-ready React applications using modern hooks and context.</p>
+</div>
+<div class="bg-surface-container-high/50 p-6 rounded-xl border border-outline-variant/15 flex gap-4 items-start">
+<span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+<p class="text-sm font-body text-on-surface-variant leading-relaxed">Master TypeScript integration with React components, props, and custom hooks.</p>
+</div>
+<div class="bg-surface-container-high/50 p-6 rounded-xl border border-outline-variant/15 flex gap-4 items-start">
+<span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+<p class="text-sm font-body text-on-surface-variant leading-relaxed">Implement advanced state management solutions replacing legacy Redux patterns.</p>
+</div>
+<div class="bg-surface-container-high/50 p-6 rounded-xl border border-outline-variant/15 flex gap-4 items-start">
+<span class="material-symbols-outlined text-primary mt-1">check_circle</span>
+<p class="text-sm font-body text-on-surface-variant leading-relaxed">Performance optimize your applications with profiling and memoization techniques.</p>
+</div>
+</div>
+</section>
+<!-- Curriculum -->
+<section>
+<h2 class="text-2xl font-display font-bold text-on-surface mb-8">Course Curriculum</h2>
+<div class="flex flex-col gap-4">
+<!-- Expanded Module -->
+<div class="bg-surface-container rounded-xl overflow-hidden shadow-[0_8px_32px_rgba(0,0,0,0.2)]">
+<div class="bg-surface-container-high p-6 flex justify-between items-center cursor-pointer">
+<div>
+<h3 class="font-display font-bold text-on-surface mb-1">Module 1: React Fundamentals &amp; TypeScript Setup</h3>
+<p class="text-xs text-on-surface-variant font-label">5 lectures • 45 mins</p>
+</div>
+<span class="material-symbols-outlined text-primary">expand_less</span>
+</div>
+<div class="p-4 flex flex-col gap-2 bg-surface-container-low/30">
+<div class="flex justify-between items-center p-3 hover:bg-surface-container-high rounded-lg transition-colors group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">play_circle</span>
+<span class="text-sm font-body text-on-surface">Introduction to the Modern React Ecosystem</span>
+</div>
+<span class="text-xs text-outline font-label">08:24</span>
+</div>
+<div class="flex justify-between items-center p-3 hover:bg-surface-container-high rounded-lg transition-colors group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">play_circle</span>
+<span class="text-sm font-body text-on-surface">Setting up Vite with TypeScript</span>
+</div>
+<span class="text-xs text-outline font-label">12:15</span>
+</div>
+<div class="flex justify-between items-center p-3 hover:bg-surface-container-high rounded-lg transition-colors group">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-outline group-hover:text-primary transition-colors">description</span>
+<span class="text-sm font-body text-on-surface">Reading Assignment: TS Config Explained</span>
+</div>
+<span class="text-xs text-outline font-label">10:00</span>
+</div>
+</div>
+</div>
+<!-- Collapsed Modules -->
+<div class="bg-surface-container-low border border-outline-variant/15 rounded-xl p-6 flex justify-between items-center cursor-pointer hover:bg-surface-container transition-colors">
+<div>
+<h3 class="font-display font-bold text-on-surface-variant mb-1">Module 2: Advanced Hooks &amp; Custom Hooks</h3>
+<p class="text-xs text-outline font-label">8 lectures • 1h 20m</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+</div>
+<div class="bg-surface-container-low border border-outline-variant/15 rounded-xl p-6 flex justify-between items-center cursor-pointer hover:bg-surface-container transition-colors">
+<div>
+<h3 class="font-display font-bold text-on-surface-variant mb-1">Module 3: State Management Architectures</h3>
+<p class="text-xs text-outline font-label">6 lectures • 2h 15m</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">expand_more</span>
+</div>
+</div>
+</section>
+<!-- Instructor -->
+<section>
+<h2 class="text-2xl font-display font-bold text-on-surface mb-8">Meet your Instructor</h2>
+<div class="bg-surface-container-low border border-outline-variant/15 rounded-2xl p-8 flex flex-col md:flex-row gap-8 items-start">
+<img alt="Dr. Sarah Chen" class="w-32 h-32 rounded-xl object-cover shadow-[0_8px_32px_rgba(0,0,0,0.4)]" data-alt="Professional headshot of an Asian woman in tech with glasses and natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA_PC_dROrjWeS-zYPb9J8jGRhqWGt0UNF6GtMBvwa2yooUXjbD95L_xv5xBSRuZuD-t9mExqz8ewl4GJygmPVVEZbqkKEOf3QHkVv_PH1jO9D3EvNa_gGfbqapoZobOTdG2RcP6jrMBKDVzL_En_rHOV2CpE3Tt2j1IgwBOi8ZRBfDvWoP7c6J2NXj5qSThtrG3SSL0aFDYEoysr77hO6adR1CBZs5j159JBE51LUFOd1femygBkDpCyj1dQPq-SeoCM9naahINDM"/>
+<div>
+<h3 class="text-xl font-display font-bold text-on-surface mb-2">Dr. Sarah Chen</h3>
+<p class="text-sm text-primary font-label font-bold mb-4">Senior Staff Engineer @ TechCorp</p>
+<div class="flex gap-6 mb-6">
+<div class="flex flex-col">
+<span class="font-display font-bold text-lg text-on-surface">4.9</span>
+<span class="text-xs text-on-surface-variant font-label">Instructor Rating</span>
+</div>
+<div class="flex flex-col">
+<span class="font-display font-bold text-lg text-on-surface">125k+</span>
+<span class="text-xs text-on-surface-variant font-label">Students</span>
+</div>
+<div class="flex flex-col">
+<span class="font-display font-bold text-lg text-on-surface">8</span>
+<span class="text-xs text-on-surface-variant font-label">Courses</span>
+</div>
+</div>
+<p class="text-sm font-body text-on-surface-variant leading-relaxed">
+                                Dr. Chen is a recognized expert in front-end architecture with over a decade of experience building scalable applications. She previously led UI engineering at major Silicon Valley startups and is passionate about bridging the gap between academic theory and practical engineering.
+                            </p>
+</div>
+</div>
+</section>
+</div>
+<!-- Right Column: Sticky Sidebar -->
+<div class="lg:w-[400px] shrink-0">
+<div class="sticky top-28 bg-surface-container-highest rounded-2xl shadow-[0_24px_64px_rgba(0,0,0,0.6)] overflow-hidden border border-white/5 lg:-mt-64 relative z-20">
+<!-- Video Thumbnail Area -->
+<div class="relative aspect-video group cursor-pointer bg-surface-lowest">
+<img alt="Course Preview" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500" data-alt="Abstract React code syntax on dark blue monitor with glowing react logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8StHPfINqLa3V22qiYRL9C_kTJr2Eq_64QW--la3DppMG0ny_RzyoArvATQEHYtllS9YXCqrmDHRSfUc6I_ZLZscVlZtKgGnEisUvZ-_thGK0E_n1fLzPXn5avOcdZsSGfwtBB5OLH9qEA92MJ-1Qr-JeCxzQOQJqChCOdGWQ6_Vu9jHJpnEaLXfa0uQ279TgVvwOQ4Cw7WFPmocexsF6FTlWTIp0TNWIazoP4hvCIfM-rdOnG9P8Zu2M3TPB2e94X4pR0t-fbEQ"/>
+<div class="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/20 transition-colors duration-500">
+<div class="w-16 h-16 rounded-full bg-white/10 backdrop-blur-md flex items-center justify-center group-hover:scale-110 transition-transform duration-300 shadow-[0_8px_32px_rgba(124,58,237,0.3)] border border-white/20">
+<span class="material-symbols-outlined text-white text-3xl ml-1">play_arrow</span>
+</div>
+</div>
+<div class="absolute bottom-4 left-4 right-4 text-center">
+<span class="text-xs font-label font-bold text-white bg-black/60 px-3 py-1 rounded-full backdrop-blur-sm">Preview Course</span>
+</div>
+</div>
+<div class="p-8">
+<div class="text-3xl font-display font-bold text-on-surface mb-6 flex items-end gap-3">
+                            ₹2,499
+                            <span class="text-base text-on-surface-variant line-through font-body font-normal mb-1">₹8,999</span>
+</div>
+<button class="w-full bg-gradient-to-br from-[#d2bbff] to-[#7c3aed] text-[#3f008e] font-label font-bold text-base py-4 rounded-xl hover:shadow-[0_8px_32px_rgba(124,58,237,0.4)] transition-all active:scale-[0.98] mb-4">
+                            Enrol Now
+                        </button>
+<p class="text-xs text-center text-outline font-body mb-8">30-Day Money-Back Guarantee</p>
+<div class="space-y-4">
+<h4 class="font-display font-bold text-sm text-on-surface mb-2">This course includes:</h4>
+<ul class="flex flex-col gap-3">
+<li class="flex items-center gap-3 text-sm text-on-surface-variant font-body">
+<span class="material-symbols-outlined text-outline text-lg">ondemand_video</span>
+                                    26 hours on-demand video
+                                </li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant font-body">
+<span class="material-symbols-outlined text-outline text-lg">code</span>
+                                    42 coding exercises
+                                </li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant font-body">
+<span class="material-symbols-outlined text-outline text-lg">all_inclusive</span>
+                                    Full lifetime access
+                                </li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant font-body">
+<span class="material-symbols-outlined text-outline text-lg">devices</span>
+                                    Access on mobile and TV
+                                </li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant font-body">
+<span class="material-symbols-outlined text-outline text-lg">workspace_premium</span>
+                                    Certificate of completion
+                                </li>
+</ul>
+</div>
+<div class="mt-8 pt-6 border-t border-outline-variant/20 flex gap-4">
+<button class="flex-1 py-2 text-sm font-label font-bold text-on-surface hover:text-primary transition-colors underline decoration-outline-variant hover:decoration-primary underline-offset-4">Share</button>
+<button class="flex-1 py-2 text-sm font-label font-bold text-on-surface hover:text-primary transition-colors underline decoration-outline-variant hover:decoration-primary underline-offset-4">Gift this course</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-white/5 bg-[#0b1326] mt-24">
+<div class="flex flex-col md:flex-row justify-between items-center py-12 px-8 max-w-7xl mx-auto gap-6">
+<div class="font-['Sora'] font-bold text-slate-200">SkillNest</div>
+<ul class="flex gap-6 font-['Inter'] text-xs text-slate-500">
+<li><a class="hover:text-white transition-colors" href="#">Philosophy</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Curriculum</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Privacy</a></li>
+<li><a class="hover:text-white transition-colors" href="#">Terms</a></li>
+</ul>
+<div class="font-['Inter'] text-xs text-slate-500">© 2024 SkillNest Intelligence. The Luminescent Atelier.</div>
+</div>
+</footer>
+</body></html>

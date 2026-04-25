@@ -1,0 +1,80 @@
+{
+  "colors": {
+    "primary": {
+      "500": "#7C3AED",
+      "700": "#6D28D9",
+      "50": "#EDE9FE",
+      "900": "#3B0764"
+    },
+    "surface": {
+      "white": "#FFFFFF",
+      "50": "#F8FAFC",
+      "100": "#F1F5F9",
+      "800": "#1E293B",
+      "900": "#0F172A"
+    },
+    "text": {
+      "900": "#1E293B",
+      "500": "#64748B",
+      "300": "#CBD5E1",
+      "white": "#FFFFFF"
+    },
+    "semantic": {
+      "success": "#10B981",
+      "warning": "#F59E0B",
+      "danger": "#EF4444",
+      "info": "#3B82F6"
+    },
+    "accent": {
+      "student": "#7C3AED",
+      "instructor": "#F97316",
+      "admin": "#475569"
+    }
+  },
+  "typography": {
+    "display": {
+      "fontFamily": "Sora, sans-serif",
+      "fontWeight": 700,
+      "letterSpacing": "-0.03em",
+      "lineHeight": 1.1,
+      "sizes": {
+        "hero": "56px",
+        "pageTitle": "40px",
+        "sectionTitle": "32px"
+      }
+    },
+    "body": {
+      "fontFamily": "Inter, sans-serif",
+      "weights": [400, 500, 600],
+      "lineHeight": 1.6,
+      "sizes": {
+        "body": "16px",
+        "small": "14px",
+        "caption": "12px"
+      }
+    },
+    "code": {
+      "fontFamily": "JetBrains Mono, monospace",
+      "weights": [400, 500]
+    }
+  },
+  "spacing": {
+    "base": "8px",
+    "scale": [4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80, 96, 128]
+  },
+  "elevation": {
+    "0": "none",
+    "1": "0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04)",
+    "2": "0 4px 16px rgba(0,0,0,0.10), 0 2px 6px rgba(0,0,0,0.06)",
+    "3": "0 20px 60px rgba(0,0,0,0.15), 0 8px 24px rgba(0,0,0,0.08)",
+    "glow": "0 0 0 3px rgba(124, 58, 237, 0.15)"
+  },
+  "borderRadius": {
+    "sm": "6px",
+    "md": "10px",
+    "lg": "14px",
+    "xl": "20px",
+    "2xl": "28px",
+    "full": "9999px"
+  }
+}

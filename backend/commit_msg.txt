@@ -1,0 +1,54 @@
+refactor: comprehensive overhaul of authentication flow, email infrastructure, and course browsing UI
+
+This commit represents a major technical milestone in the project, addressing critical authentication loops, transitioning to a production-grade email delivery system, and fully aligning the course discovery interface with the premium "Stitch" dark-mode design system.
+
+### 1. Authentication & Security Hardening
+- **Redirect Loop Resolution**: Fixed a critical logic error in the `AuthCheck` component where unverified users were caught in an infinite loop between `/login` and `/verify-otp`. Implemented explicit state checks to ensure the user is only redirected to the OTP page if the `is_verified` flag is explicitly false.
+- **Session Termination**: Hardened the `logout` mechanism within `useAuthStore` (Zustand). The logout process now performs a synchronized cleanup of:
+    - In-memory Zustand state.
+    - Persistent `auth-storage` in LocalStorage.
+    - Session and authentication cookies via secure removal.
+- **Route Protection**: Enhanced middleware logic to prevent authenticated but unverified users from accessing protected portal routes, redirecting them to a unified verification gate.
+- **State Re-hydration**: Fixed an issue where stale authentication tokens in LocalStorage were causing the UI to briefly show "Authenticated" states before the backend could invalidate the session.
+
+### 2. Production-Grade Email Infrastructure
+- **SMTP Provider Migration**: Successfully migrated the notification system from Ethereal (test) to a high-reputation Gmail SMTP transport. 
+- **Secure Authentication**: Integrated Gmail App Passwords to bypass 2FA requirements while maintaining credential security via environment variables.
+- **Branded Notification Template**: Replaced plain-text OTP notifications with a premium, responsive HTML template. The new design features:
+    - High-contrast typography for readability.
+    - Clear "Call to Action" for verification codes.
+    - Branded styling consistent with the SkillNest identity.
+    - Optimized headers to reduce the likelihood of "Spam" classification in Gmail and Outlook.
+- **Transport Reliability**: Configured proper port (587) and TLS/STARTTLS settings to ensure encrypted communication with the mail server.
+
+### 3. "Stitch" Design System UI Refinement
+- **Universal Token Migration**: Conducted a systematic replacement of hardcoded Tailwind colors (`bg-white`, `text-gray-900`) with standardized design system variables defined in `tailwind.config.js`.
+- **HeroBanner Component**:
+    - Replaced the generic background with a cinematic `surface-container` gradient.
+    - Integrated `primary` and `secondary` color tokens for search inputs and call-to-action buttons.
+    - Optimized search bar typography to use `on-surface` for maximum legibility in dark mode.
+- **CourseCard Component**:
+    - Implemented a unified `surface-container` strategy for card backgrounds.
+    - Standardized card borders using `outline-variant` for subtle depth.
+    - Refined price display logic with specialized background highlights and contrasting text colors.
+- **FilterPanel Component**:
+    - Fully restyled sidebar filters to match the dark aesthetic.
+    - Implemented custom styles for checkboxes and toggle switches using `primary` and `surface-container` tokens.
+- **CategoryStrip Component**:
+    - Refactored category navigation pills to use dynamic active/inactive states driven by `on-surface` and `surface-container-high`.
+- **Typography Standardization**: Standardized font weights and sizes across the portal using a strict hierarchy of `on-surface` (primary) and `on-surface-variant` (secondary/meta) text.
+
+### 4. Course Catalog Expansion & Asset Generation
+- **Premium Asset Generation**: Leveraged advanced image generation to create five cinema-quality, 16:9 course covers tailored to the platform's tech-forward aesthetic:
+    - *Cybersecurity Masterclass* (Cyber-hacker aesthetic).
+    - *Game Development with Unity* (Vibrant low-poly 3D).
+    - *Cloud Architecture on AWS* (High-tech infrastructure).
+    - *Product Management Accelerator* (Modern workplace collaboration).
+    - *Deep Learning and AI* (Neural network visualization).
+- **Curriculum Enrichment**: Expanded the database from 10 to 15 high-quality courses, adding detailed descriptions, metadata, and curriculum structures for the new offerings.
+- **Database Seeding Overhaul**:
+    - Updated `prisma/seed.ts` to be fully idempotent, clearing existing records before repopulating.
+    - Integrated `cover_image` field handling, ensuring relative paths (e.g., `/courses/cybersecurity.png`) are correctly persisted.
+    - Fixed decimal precision handling for course prices using `Prisma.Decimal`.
+- **Public Asset Hosting**: Established a new directory structure in `frontend/public/courses/` to host local course assets, ensuring fast load times and reliable delivery via the Next.js static file server.
+- **State Management Integration**: Verified that the new course data flows correctly through the `useCourses` and `useCategories` hooks, with proper filtering and search functionality.
