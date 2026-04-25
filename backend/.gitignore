@@ -5,3 +5,5 @@ dist/
 .DS_Store
 .agent/
 .agents/
+.cline/
+.continue/
